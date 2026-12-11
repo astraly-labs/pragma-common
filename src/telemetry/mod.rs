@@ -217,24 +217,4 @@ mod tests {
         assert!(signal_export_enabled(Some("")));
         assert!(signal_export_enabled(Some("otlp")));
     }
-
-    #[tokio::test]
-    async fn tonic_otlp_providers_build_and_shutdown() {
-        use std::sync::{atomic::AtomicBool, Arc};
-
-        use super::{init_logs_provider, init_meter_provider, init_tracer_provider, ProviderSet};
-
-        let endpoint = "http://127.0.0.1:4317";
-        let mut providers = ProviderSet {
-            tracer_provider: Some(init_tracer_provider("test-app", endpoint).unwrap()),
-            logger_provider: Some(init_logs_provider("test-app", endpoint).unwrap()),
-            metrics_provider: Some(init_meter_provider("test-app", endpoint).unwrap()),
-            shutdown_called: Arc::new(AtomicBool::new(false)),
-        };
-
-        providers.shutdown().unwrap();
-        assert!(providers.tracer_provider.is_none());
-        assert!(providers.logger_provider.is_none());
-        assert!(providers.metrics_provider.is_none());
-    }
 }

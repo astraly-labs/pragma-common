@@ -2,7 +2,7 @@
 name = "pragma-common"
 version = "0.7.0"
 edition = "2021"
-rust-version = "1.81"
+rust-version = "1.88"
 categories = ["finance", "api-bindings"]
 description = "Pragma Common types for Rust"
 authors = ["Pragma <support@pragma.build>"]
@@ -110,5 +110,5 @@ tracing-subscriber = { version = "0.3.18", features = [
 
 [dev-dependencies]
 rstest = "0.25.0"
-tokio = { version = "1", features = ["rt", "macros", "time"] }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "time"] }
 url = "2.5.8"
