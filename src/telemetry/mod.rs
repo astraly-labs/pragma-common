@@ -25,8 +25,6 @@ pub enum TelemetryError {
     TraceError(#[from] opentelemetry_sdk::trace::TraceError),
     #[error("try init error: {0}")]
     TryInitError(#[from] tracing_subscriber::util::TryInitError),
-    #[error("metrics error: {0}")]
-    MetricsError(#[from] opentelemetry_sdk::metrics::MetricError),
     #[error("exporter build error: {0}")]
     ExporterBuildError(#[from] opentelemetry_otlp::ExporterBuildError),
     #[error("sdk error: {0}")]
