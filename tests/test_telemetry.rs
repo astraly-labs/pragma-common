@@ -37,13 +37,19 @@ fn init_telemetry_builds_and_shuts_down_tonic_otlp_providers() {
     let current_exe = std::env::current_exe().expect("locate current test executable");
     let mut cmd = Command::new(current_exe);
     for (key, _) in std::env::vars_os() {
-        if key.as_encoded_bytes().starts_with(b"OTEL_") || key == "RUST_LOG" {
+        let bytes = key.as_encoded_bytes();
+        if bytes
+            .get(..5)
+            .is_some_and(|prefix| prefix.eq_ignore_ascii_case(b"OTEL_"))
+            || bytes.eq_ignore_ascii_case(b"RUST_LOG")
+        {
             cmd.env_remove(&key);
         }
     }
 
     let output = cmd
         .env(CHILD_ENV, "1")
+        .env("RUST_LOG", "off")
         .args([
             "--exact",
             "init_telemetry_builds_and_shuts_down_tonic_otlp_providers",
